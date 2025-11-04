@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Repair Hub - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-tools"></i> PC Repair Hub</h1>
+                <p>Operational Excellence, Engineered for Speed</p>
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </button>
+                <button class="nav-tab" data-tab="orders">
+                    <i class="fas fa-clipboard-list"></i> Orders
+                </button>
+                <button class="nav-tab" data-tab="new-order">
+                    <i class="fas fa-plus-circle"></i> New Order
+                </button>
+                <button class="nav-tab" data-tab="customers">
+                    <i class="fas fa-users"></i> Customers
+                </button>
+            </nav>
+        </header>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="dashboard-grid">
+                <!-- Key Metrics -->
+                <div class="metrics-row">
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-folder-open"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3 id="total-open">0</h3>
+                            <p>Total Open Orders</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon ready">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3 id="ready-delivery">0</h3>
+                            <p>Ready for Delivery</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon progress">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3 id="in-progress">0</h3>
+                            <p>In Progress</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon revenue">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3 id="total-revenue">$0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders Table -->
+                <div class="table-section">
+                    <h2><i class="fas fa-list"></i> Open Repair Tickets</h2>
+                    <div class="table-container">
+                        <table id="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Device</th>
+                                    <th>Service</th>
+                                    <th>Status</th>
+                                    <th>Priority</th>
+                                    <th>Cost</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-tbody">
+                                <!-- Orders will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Activity Feed -->
+                <div class="activity-section">
+                    <h2><i class="fas fa-history"></i> Recent Activity</h2>
+                    <div id="activity-feed" class="activity-feed">
+                        <!-- Activity items will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>   
+     <!-- Orders Tab -->
+        <div id="orders" class="tab-content">
+            <div class="orders-header">
+                <h2><i class="fas fa-clipboard-list"></i> All Orders</h2>
+                <div class="filter-controls">
+                    <select id="status-filter">
+                        <option value="">All Statuses</option>
+                        <option value="pending_diagnostic">Pending Diagnostic</option>
+                        <option value="diagnosed">Diagnosed</option>
+                        <option value="waiting_parts">Waiting Parts</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="ready_for_delivery">Ready for Delivery</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="all-orders-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Device</th>
+                            <th>Issue</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                            <th>Est. Cost</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="all-orders-tbody">
+                        <!-- All orders will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- New Order Tab -->
+        <div id="new-order" class="tab-content">
+            <div class="form-container">
+                <h2><i class="fas fa-plus-circle"></i> Create New Service Order</h2>
+                <form id="new-order-form" class="order-form">
+                    <div class="form-section">
+                        <h3>Customer Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customer-select">Customer:</label>
+                                <select id="customer-select" required>
+                                    <option value="">Select Customer</option>
+                                </select>
+                            </div>
+                            <button type="button" id="new-customer-btn" class="btn-secondary">
+                                <i class="fas fa-user-plus"></i> New Customer
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Device Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="device-type">Device Type:</label>
+                                <select id="device-type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="Laptop">Laptop</option>
+                                    <option value="Desktop">Desktop</option>
+                                    <option value="Smartphone">Smartphone</option>
+                                    <option value="Tablet">Tablet</option>
+                                    <option value="Gaming Console">Gaming Console</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="device-model">Model:</label>
+                                <input type="text" id="device-model" placeholder="e.g., Dell XPS 13">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Service Details</h3>
+                        <div class="form-group">
+                            <label for="issue-description">Issue Description:</label>
+                            <textarea id="issue-description" required placeholder="Describe the problem in detail..."></textarea>
+                        </div>
+                        
+                        <div class="services-grid">
+                            <h4>Services Required:</h4>
+                            <div class="service-toggles">
+                                <label class="service-toggle">
+                                    <input type="checkbox" value="Diagnostic" data-cost="50">
+                                    <span>Diagnostic ($50)</span>
+                                </label>
+                                <label class="service-toggle">
+                                    <input type="checkbox" value="Screen Replacement" data-cost="150">
+                                    <span>Screen Replacement ($150)</span>
+                                </label>
+                                <label class="service-toggle">
+                                    <input type="checkbox" value="Battery Replacement" data-cost="80">
+                                    <span>Battery Replacement ($80)</span>
+                                </label>
+                                <label class="service-toggle">
+                                    <input type="checkbox" value="Data Recovery" data-cost="200">
+                                    <span>Data Recovery ($200)</span>
+                                </label>
+                                <label class="service-toggle">
+                                    <input type="checkbox" value="Virus Removal" data-cost="75">
+                                    <span>Virus Removal ($75)</span>
+                                </label>
+                                <label class="service-toggle">
+                                    <input type="checkbox" value="Hardware Upgrade" data-cost="100">
+                                    <span>Hardware Upgrade ($100)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="priority">Priority:</label>
+                                <select id="priority" required>
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="urgent">Urgent</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="estimated-time">Estimated Time:</label>
+                                <select id="estimated-time">
+                                    <option value="Same Day">Same Day</option>
+                                    <option value="1-2 days" selected>1-2 days</option>
+                                    <option value="3-5 days">3-5 days</option>
+                                    <option value="1 week">1 week</option>
+                                    <option value="2+ weeks">2+ weeks</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-content">
+                            <div class="summary-item">
+                                <span>Selected Services:</span>
+                                <span id="selected-services">None</span>
+                            </div>
+                            <div class="summary-item total">
+                                <span>Estimated Total:</span>
+                                <span id="estimated-total">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Create Order
+                        </button>
+                        <button type="reset" class="btn-secondary">
+                            <i class="fas fa-undo"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Customers Tab -->
+        <div id="customers" class="tab-content">
+            <div class="customers-header">
+                <h2><i class="fas fa-users"></i> Customer Management</h2>
+                <button id="add-customer-btn" class="btn-primary">
+                    <i class="fas fa-user-plus"></i> Add Customer
+                </button>
+            </div>
+            <div class="table-container">
+                <table id="customers-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Joined</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customers-tbody">
+                        <!-- Customers will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Modal -->
+    <div id="customer-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="customer-modal-title">Add New Customer</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="customer-form">
+                <div class="form-group">
+                    <label for="customer-name">Name:</label>
+                    <input type="text" id="customer-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer-email">Email:</label>
+                    <input type="email" id="customer-email">
+                </div>
+                <div class="form-group">
+                    <label for="customer-phone">Phone:</label>
+                    <input type="tel" id="customer-phone">
+                </div>
+                <div class="form-group">
+                    <label for="customer-address">Address:</label>
+                    <textarea id="customer-address"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Save Customer</button>
+                    <button type="button" class="btn-secondary" id="cancel-customer">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
